@@ -40,6 +40,13 @@ suite("TikTokenizer Test Suite", function() {
     assert.strictEqual(tokenizer.decode(encoded), str);
   });
 
+  test("matches tiktoken on U+FEFF, U+0085 and 'rE", () => {
+    assert.deepStrictEqual(tokenizer.encode("\uFEFF# Title\n"), [43372, 11106, 198]);
+    assert.deepStrictEqual(tokenizer.encode("a \u0085b"), [64, 220, 126, 227, 65]);
+    assert.deepStrictEqual(tokenizer.encode("'eRequest'"), [48968, 1939, 6]);
+    assert.deepStrictEqual(tokenizer.encode("you'rEnot"), [9514, 97670, 36, 1962]);
+  });
+
   test("special tokens - 1", () => {
     const str = "<|im_start|>Hello World<|im_end|>";
     let encoded = tokenizer.encode(str, Array.from(specialTokens.keys()));
